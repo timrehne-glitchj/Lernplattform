@@ -2,51 +2,111 @@
 @source "../*.html";
 @source "../js";
 
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @theme {
-  --color-grund: #f4f7f4;
-  --color-flaeche: #ffffff;
-  --color-linie: #cfdad2;
-  --color-tinte: #16241d;
-  --color-leise: #50635a;
-  --color-akzent: #1c6848;
+  --font-sans: "Roboto", Helvetica, Arial, sans-serif;
+
+  --color-grund: #ffffff;
+  --color-linie: #c3ccdb;
+  --color-tinte: #0a1c3a;
+  --color-leise: #52617a;
+  --color-akzent: #0a1c3a;
   --color-auf-akzent: #ffffff;
-  --color-akzent-zart: #e1eee6;
+  --color-akzent-zart: #e9eef7;
+  --color-richtig: #17663f;
+  --color-richtig-zart: #e0f0e7;
   --color-fehler: #a8321f;
   --color-fehler-zart: #fae9e5;
+
+  /* Die Bühne (Kopfbereich) ist in beiden Modi dunkelblau. */
+  --color-buehne: #0a1c3a;
+  --color-buehne-bild: #12305f;
+  --color-auf-buehne: #ffffff;
+  --color-auf-buehne-leise: #b4c3dd;
 }
 
 @layer base {
   :root {
     color-scheme: light dark;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --color-grund: #121c17;
-      --color-flaeche: #1a2720;
-      --color-linie: #35483e;
-      --color-tinte: #e8f0eb;
-      --color-leise: #a3b5ab;
-      --color-akzent: #86d1aa;
-      --color-auf-akzent: #0e1f16;
-      --color-akzent-zart: #20392d;
+      --color-grund: #061226;
+      --color-linie: #2c4166;
+      --color-tinte: #e9eef8;
+      --color-leise: #a3b3ce;
+      --color-akzent: #e9eef8;
+      --color-auf-akzent: #0a1c3a;
+      --color-akzent-zart: #10264a;
+      --color-richtig: #86d1aa;
+      --color-richtig-zart: #12382f;
       --color-fehler: #f2a392;
-      --color-fehler-zart: #422620;
+      --color-fehler-zart: #42242a;
     }
   }
 
+  body {
+    font-size: 1.125rem;
+    font-weight: 350;
+  }
+
   :focus-visible {
-    outline: 3px solid var(--color-akzent);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-akzent);
+    outline-offset: 4px;
+  }
+
+  .bg-buehne :focus-visible {
+    outline-color: var(--color-auf-buehne);
   }
 }
 
 @layer components {
+  .breite {
+    @apply mx-auto w-full max-w-7xl px-5 lg:px-16;
+  }
+
+  .knopf,
+  .knopf-hell,
+  .knopf-zweitrangig {
+    @apply inline-flex min-h-12 cursor-pointer items-center gap-3 border px-6 py-3 text-base font-bold;
+  }
+
   .knopf {
-    @apply inline-flex cursor-pointer items-center justify-center rounded-md bg-akzent px-5 py-2.5 font-semibold text-auf-akzent hover:opacity-90;
+    @apply border-akzent bg-akzent text-auf-akzent;
+  }
+
+  .knopf-hell {
+    @apply border-auf-buehne bg-auf-buehne text-buehne;
   }
 
   .knopf-zweitrangig {
-    @apply inline-flex cursor-pointer items-center justify-center rounded-md border border-linie bg-flaeche px-5 py-2.5 font-semibold text-tinte hover:border-akzent;
+    @apply border-linie text-tinte hover:border-akzent;
+  }
+
+  .pfeil {
+    @apply inline-block transition-transform motion-reduce:transition-none;
+  }
+
+  :is(a, button):hover > .pfeil {
+    @apply translate-x-1.5;
+  }
+
+  /* Kleine Versal-Überschrift mit auslaufender Linie */
+  .marke {
+    @apply flex items-center gap-5 text-base font-bold tracking-widest uppercase after:h-px after:grow after:bg-current;
   }
 }

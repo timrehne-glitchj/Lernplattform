@@ -1,5 +1,5 @@
 // Prüft alle JSON-Dateien in /data, damit fehlerhafte Inhalte nicht veröffentlicht werden.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const DATEN = new URL("../data/", import.meta.url);
 const ID = /^[a-z0-9-]+$/;
@@ -75,6 +75,9 @@ for (const [id, kurs] of kurse) {
   pruefe(istText(kurs.titel), ort, "`titel` fehlt");
   pruefe(istText(kurs.beschreibung), ort, "`beschreibung` fehlt");
   pruefe(kurs.dauerMinuten > 0, ort, "`dauerMinuten` muss größer als 0 sein");
+  if (kurs.bild !== undefined) {
+    pruefe(/^[a-z0-9-]+\.(svg|webp|jpg|png)$/.test(kurs.bild) && existsSync(new URL(`../bilder/${kurs.bild}`, DATEN)), ort, `Bild „${kurs.bild}“ fehlt in /bilder oder hat einen ungültigen Namen`);
+  }
   if (kurs.quiz !== undefined) {
     pruefe(quizze.get(kurs.quiz)?.kurs === id, ort, `Quiz „${kurs.quiz}“ fehlt oder gehört zu einem anderen Kurs`);
   }

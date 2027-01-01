@@ -2,6 +2,7 @@
   "id": "web-grundlagen",
   "titel": "Grundlagen des Webs",
   "beschreibung": "Was passiert beim Aufruf einer Webseite, und wofür sind HTML, CSS und JavaScript da? Ein Einstieg ohne Vorkenntnisse.",
+  "bild": "web-grundlagen.svg",
   "dauerMinuten": 15,
   "quiz": "web-grundlagen-quiz",
   "lektionen": [

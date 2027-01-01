@@ -29,6 +29,7 @@ Die HTML-Dateien nicht per Doppelklick öffnen: `fetch` und ES-Module brauchen e
 - `js/seiten/*.js`: je ein Einstiegspunkt pro HTML-Seite
 - `js/daten.js`: lädt JSON; `js/fortschritt.js`: einziger Zugriff auf `localStorage`; `js/ui.js`: DOM-Helfer
 - `src/input.css`: Tailwind-Einstieg und Farb-Tokens (hell und dunkel)
+- `bilder/`: Kursbilder und Startbild; `fonts/`: Roboto, selbst gehostet
 - `css/styles.css` und `dist/`: generiert, nicht bearbeiten und nicht committen
 - `scripts/`: Build, Entwicklungsserver und Datenprüfung (Node, ohne Abhängigkeiten)
 
@@ -39,7 +40,7 @@ IDs bestehen aus `a-z`, `0-9` und `-` und entsprechen dem Dateinamen.
 
 Neuer Kurs: `data/kurse/<id>.json` anlegen und die ID in `data/kurse.json` eintragen (Reihenfolge = Anzeige).
 
-- Kurs: `id`, `titel`, `beschreibung`, `dauerMinuten`, `lektionen[]`, optional `quiz` (Quiz-ID)
+- Kurs: `id`, `titel`, `beschreibung`, `dauerMinuten`, `lektionen[]`, optional `quiz` (Quiz-ID) und `bild` (Dateiname in `/bilder`)
 - Lektion: `id`, `titel`, `inhalt[]` aus Blöcken:
   - `{ "typ": "absatz" | "ueberschrift" | "hinweis" | "code", "text": "…" }`
   - `{ "typ": "liste", "punkte": ["…"] }`
@@ -65,11 +66,18 @@ Schlüssel `lernplattform:v1`:
 Bei inkompatiblen Änderungen die Version im Schlüssel erhöhen und alte Daten übernehmen.
 Die Seite muss auch ohne verfügbaren `localStorage` funktionieren.
 
+## Gestaltung
+
+- Dunkelblau und Weiß, viel Freiraum, eckige Kanten, keine Schatten. Grün und Rot nur für Quiz-Rückmeldungen.
+- Jede Ansicht beginnt mit `buehne()` (dunkelblauer Kopfbereich), danach folgen `abschnitt()`-Blöcke (Marke links, Inhalt rechts). Beide stehen in `js/ui.js`.
+- Große Texte in Roboto Light (`font-light`), Knöpfe und Marken fett.
+- Kursbilder: weiße Linienzeichnungen als SVG ohne Hintergrund; sie stehen auf `bg-buehne-bild`.
+
 ## Regeln
 
 - Nur relative Pfade (`js/…`, nicht `/js/…`): Die Seite läuft unter `/<repo-name>/`.
 - Inhalte aus JSON nur über `h()` bzw. `textContent` ausgeben, nie über `innerHTML`.
-- Farben nur über die Tokens aus `src/input.css` (`bg-flaeche`, `text-akzent` …), dann stimmt auch der Dunkelmodus.
+- Farben nur über die Tokens aus `src/input.css` (`bg-grund`, `text-akzent` …), dann stimmt auch der Dunkelmodus.
 - Tailwind-Klassen immer ausgeschrieben, nicht zusammensetzen (`"bg-" + farbe` wird nicht erkannt).
 - Semantisches HTML, per Tastatur bedienbar, Richtig/Falsch nie nur über Farbe anzeigen.
 - Keine externen Skripte, Schriften oder Tracker, keine Zugangsdaten im Repo: Alles ist öffentlich, auch die Quizlösungen.

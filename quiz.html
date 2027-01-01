@@ -4,23 +4,28 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Kostenlose Kurse und Quizze, ohne Anmeldung.">
+    <meta name="theme-color" content="#0a1c3a">
     <title>Quiz – Lernplattform</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
     <script type="module" src="js/seiten/quiz.js"></script>
   </head>
   <body class="flex min-h-screen flex-col bg-grund text-tinte">
-    <header class="border-b border-linie bg-flaeche">
-      <div class="mx-auto max-w-3xl px-4 py-4">
-        <a href="index.html" class="text-lg font-bold">Lernplattform</a>
+    <header class="bg-buehne text-auf-buehne">
+      <div class="breite flex items-center justify-between py-7">
+        <a href="index.html" class="font-bold tracking-widest uppercase">Lernplattform</a>
+        <a href="index.html#kurse" class="text-base font-bold underline-offset-8 hover:underline">Kurse</a>
       </div>
     </header>
-    <main id="inhalt" class="mx-auto w-full max-w-3xl grow px-4 py-10">
-      <p class="text-leise">Wird geladen …</p>
-      <noscript>Diese Seite benötigt JavaScript.</noscript>
+    <main id="inhalt" class="grow">
+      <div class="min-h-96 bg-buehne text-auf-buehne">
+        <p class="breite py-16">Wird geladen …</p>
+        <noscript><p class="breite">Diese Seite benötigt JavaScript.</p></noscript>
+      </div>
     </main>
-    <footer class="border-t border-linie">
-      <p class="mx-auto max-w-3xl px-4 py-6 text-sm text-leise">
+    <footer class="bg-buehne text-auf-buehne">
+      <p class="breite py-10 text-base text-auf-buehne-leise">
         Dein Fortschritt wird nur in diesem Browser gespeichert.
       </p>
     </footer>
