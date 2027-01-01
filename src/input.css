@@ -1,0 +1,52 @@
+@import "tailwindcss" source(none);
+@source "../*.html";
+@source "../js";
+
+@theme {
+  --color-grund: #f4f7f4;
+  --color-flaeche: #ffffff;
+  --color-linie: #cfdad2;
+  --color-tinte: #16241d;
+  --color-leise: #50635a;
+  --color-akzent: #1c6848;
+  --color-auf-akzent: #ffffff;
+  --color-akzent-zart: #e1eee6;
+  --color-fehler: #a8321f;
+  --color-fehler-zart: #fae9e5;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-grund: #121c17;
+      --color-flaeche: #1a2720;
+      --color-linie: #35483e;
+      --color-tinte: #e8f0eb;
+      --color-leise: #a3b5ab;
+      --color-akzent: #86d1aa;
+      --color-auf-akzent: #0e1f16;
+      --color-akzent-zart: #20392d;
+      --color-fehler: #f2a392;
+      --color-fehler-zart: #422620;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-akzent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .knopf {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-md bg-akzent px-5 py-2.5 font-semibold text-auf-akzent hover:opacity-90;
+  }
+
+  .knopf-zweitrangig {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-md border border-linie bg-flaeche px-5 py-2.5 font-semibold text-tinte hover:border-akzent;
+  }
+}

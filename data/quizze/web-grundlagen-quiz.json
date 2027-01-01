@@ -1,0 +1,60 @@
+{
+  "id": "web-grundlagen-quiz",
+  "titel": "Quiz: Grundlagen des Webs",
+  "kurs": "web-grundlagen",
+  "bestehensgrenze": 60,
+  "fragen": [
+    {
+      "typ": "einfach",
+      "frage": "Wofür ist das Domain Name System (DNS) zuständig?",
+      "antworten": [
+        "Es ordnet einem Namen eine IP-Adresse zu.",
+        "Es gestaltet das Aussehen einer Webseite.",
+        "Es speichert den Lernfortschritt im Browser.",
+        "Es übersetzt HTML in JavaScript."
+      ],
+      "richtig": [0],
+      "erklaerung": "Der Browser fragt das DNS nach der IP-Adresse, damit er den passenden Server erreicht."
+    },
+    {
+      "typ": "einfach",
+      "frage": "Was bedeutet der HTTP-Statuscode 404?",
+      "antworten": [
+        "Die Anfrage war erfolgreich.",
+        "Die angefragte Datei wurde nicht gefunden.",
+        "Der Browser hat keine Internetverbindung."
+      ],
+      "richtig": [1],
+      "erklaerung": "Bei 404 antwortet der Server, findet unter der Adresse aber nichts. Ohne Internetverbindung käme gar keine Antwort."
+    },
+    {
+      "typ": "text",
+      "frage": "Welches Attribut des Elements a legt das Ziel eines Links fest?",
+      "loesungen": ["href", "href="],
+      "erklaerung": "Zum Beispiel <a href=\"kontakt.html\">Kontakt</a>."
+    },
+    {
+      "typ": "mehrfach",
+      "frage": "Welche Aufgaben übernimmt CSS?",
+      "antworten": [
+        "Farben festlegen",
+        "Abstände festlegen",
+        "Auf Klicks mit eigenem Programmcode reagieren",
+        "Schriftgrößen festlegen"
+      ],
+      "richtig": [0, 1, 3],
+      "erklaerung": "CSS bestimmt das Aussehen. Programmcode, der auf Klicks reagiert, ist Aufgabe von JavaScript."
+    },
+    {
+      "typ": "einfach",
+      "frage": "Woran erkennt ein Screenreader eine Überschrift?",
+      "antworten": [
+        "An der großen Schrift",
+        "An der fetten Schrift",
+        "Am HTML-Element, zum Beispiel h1 oder h2"
+      ],
+      "richtig": [2],
+      "erklaerung": "Das Aussehen sagt nichts über die Bedeutung. Erst das passende HTML-Element macht einen Text zur Überschrift."
+    }
+  ]
+}

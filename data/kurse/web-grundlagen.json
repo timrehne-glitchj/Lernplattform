@@ -1,0 +1,46 @@
+{
+  "id": "web-grundlagen",
+  "titel": "Grundlagen des Webs",
+  "beschreibung": "Was passiert beim Aufruf einer Webseite, und wofür sind HTML, CSS und JavaScript da? Ein Einstieg ohne Vorkenntnisse.",
+  "dauerMinuten": 15,
+  "quiz": "web-grundlagen-quiz",
+  "lektionen": [
+    {
+      "id": "seitenaufruf",
+      "titel": "Was beim Seitenaufruf passiert",
+      "inhalt": [
+        { "typ": "absatz", "text": "Wenn du eine Adresse eingibst, bittet dein Browser einen anderen Computer um eine Datei. Dieser Computer heißt Server." },
+        { "typ": "ueberschrift", "text": "Anfrage und Antwort" },
+        { "typ": "liste", "punkte": [
+          "Der Browser ermittelt über das Domain Name System (DNS), welche IP-Adresse zum Namen gehört.",
+          "Er schickt eine HTTP-Anfrage an den Server.",
+          "Der Server antwortet mit einem Statuscode und meist einer HTML-Datei.",
+          "Der Browser liest das HTML und lädt weitere Dateien nach, etwa Bilder und Stylesheets."
+        ] },
+        { "typ": "hinweis", "text": "Den Statuscode 404 kennst du vielleicht schon: Der Server ist erreichbar, findet aber die angefragte Datei nicht." }
+      ]
+    },
+    {
+      "id": "html-struktur",
+      "titel": "HTML gibt Struktur",
+      "inhalt": [
+        { "typ": "absatz", "text": "HTML beschreibt, was ein Inhalt ist: eine Überschrift, ein Absatz, ein Link. Dafür umschließen Tags den Text." },
+        { "typ": "code", "text": "<h1>Meine Seite</h1>\n<p>Willkommen!</p>\n<a href=\"kontakt.html\">Kontakt</a>" },
+        { "typ": "absatz", "text": "Das Element a erzeugt einen Link. Sein Attribut href legt fest, wohin der Link führt." },
+        { "typ": "ueberschrift", "text": "Warum das passende Element zählt" },
+        { "typ": "absatz", "text": "Screenreader und Suchmaschinen sehen nicht, wie groß ein Text ist. Sie erkennen eine Überschrift nur am Element, zum Beispiel h1 oder h2." }
+      ]
+    },
+    {
+      "id": "css-und-javascript",
+      "titel": "CSS gestaltet, JavaScript reagiert",
+      "inhalt": [
+        { "typ": "absatz", "text": "CSS legt fest, wie HTML-Elemente aussehen: Farben, Abstände, Schriftgrößen und Anordnung." },
+        { "typ": "code", "text": "h1 {\n  color: darkgreen;\n}" },
+        { "typ": "absatz", "text": "JavaScript macht die Seite interaktiv. Es kann auf Klicks reagieren, Inhalte ändern und Daten im Browser speichern." },
+        { "typ": "code", "text": "const knopf = document.querySelector(\"button\");\nknopf.addEventListener(\"click\", () => {\n  knopf.textContent = \"Geklickt!\";\n});" },
+        { "typ": "hinweis", "text": "Diese Lernplattform funktioniert genauso: JavaScript lädt den Kurs und merkt sich deinen Fortschritt im localStorage deines Browsers." }
+      ]
+    }
+  ]
+}
