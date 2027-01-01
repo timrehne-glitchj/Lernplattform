@@ -57,6 +57,8 @@ export function abschnitt({ marke, id, tag = "h2" }, ...kinder) {
 
 export const kursUrl = (kursId, lektionId) =>
   `kurs.html?id=${kursId}${lektionId ? `&lektion=${lektionId}` : ""}`;
+export const gruppeUrl = (gruppeId) => `gruppe.html?id=${gruppeId}`;
+export const uebungUrl = (uebungId) => `uebung.html?id=${uebungId}`;
 export const quizUrl = (quizId) => `quiz.html?id=${quizId}`;
 
 export function setzeTitel(titel) {
@@ -77,8 +79,8 @@ export async function starte(baue) {
     inhalt.replaceChildren(
       buehne({},
         h("h1", { class: "mb-4 text-4xl font-light lg:text-5xl" }, "Inhalt nicht gefunden"),
-        h("p", { class: "mb-8" }, "Der Inhalt konnte nicht geladen werden. Prüfe die Adresse oder wähle einen Kurs aus der Übersicht."),
-        h("a", { href: "index.html", class: "knopf-hell" }, "Zur Kursübersicht", pfeil())),
+        h("p", { class: "mb-8" }, "Der Inhalt konnte nicht geladen werden. Prüfe die Adresse oder wähle deine Lerngruppe aus der Übersicht."),
+        h("a", { href: "index.html", class: "knopf-hell" }, "Zur Übersicht", pfeil())),
     );
   }
 }

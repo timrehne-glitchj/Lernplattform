@@ -1,0 +1,122 @@
+{
+  "id": "integralrechnung",
+  "titel": "Integralrechnung",
+  "beschreibung": "Stammfunktionen bilden, Integrale mit dem Hauptsatz berechnen und Flächeninhalte bestimmen.",
+  "bild": "integralrechnung.svg",
+  "dauerMinuten": 75,
+  "uebung": "integralrechnung-uebung",
+  "lektionen": [
+    {
+      "id": "stammfunktionen",
+      "titel": "Stammfunktionen",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "F heißt Stammfunktion von f, wenn F′ = f gilt. Du suchst also eine Funktion, deren Ableitung f ergibt."
+        },
+        {
+          "typ": "liste",
+          "punkte": [
+            "Potenzen: Zu xⁿ gehört 1/(n+1) · xⁿ⁺¹, sofern n nicht −1 ist. Beispiel: Zu x² gehört 1/3 · x³.",
+            "Ein konstanter Faktor bleibt stehen.",
+            "Summanden werden einzeln bearbeitet."
+          ]
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Beispiel"
+        },
+        {
+          "typ": "code",
+          "text": "f(x) = 6x² − 4x + 3\nF(x) = 2x³ − 2x² + 3x"
+        },
+        {
+          "typ": "hinweis",
+          "text": "Mache die Probe durch Ableiten. Auch F(x) + 5 wäre richtig, denn Konstanten fallen beim Ableiten weg. Zu f gibt es also unendlich viele Stammfunktionen F(x) + C."
+        }
+      ]
+    },
+    {
+      "id": "hauptsatz",
+      "titel": "Integrale berechnen",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Der Hauptsatz der Differential- und Integralrechnung verbindet Stammfunktion und Integral. Ist F eine Stammfunktion von f, dann gilt:"
+        },
+        {
+          "typ": "code",
+          "text": "∫ₐᵇ f(x) dx = F(b) − F(a)"
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Beispiel: f(x) = 2x + 1 von 1 bis 3"
+        },
+        {
+          "typ": "code",
+          "text": "F(x) = x² + x\nF(3) = 9 + 3 = 12\nF(1) = 1 + 1 = 2\nIntegral = 12 − 2 = 10"
+        },
+        {
+          "typ": "hinweis",
+          "text": "Gibt f eine Änderungsrate an, liefert das Integral die gesamte Änderung. Aus einer Zuflussrate in Litern pro Minute wird so die zugeflossene Menge in Litern."
+        }
+      ]
+    },
+    {
+      "id": "flaechen",
+      "titel": "Integral und Flächeninhalt",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Flächen unterhalb der x-Achse zählen beim Integral negativ. Für den Flächeninhalt musst du deshalb an den Nullstellen trennen und die Beträge addieren."
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Beispiel: f(x) = x² − 4 von 0 bis 3"
+        },
+        {
+          "typ": "absatz",
+          "text": "Die Nullstelle im Intervall ist x = 2, eine Stammfunktion ist F(x) = 1/3 · x³ − 4x."
+        },
+        {
+          "typ": "code",
+          "text": "von 0 bis 2:  F(2) − F(0) = −16/3\nvon 2 bis 3:  F(3) − F(2) =   7/3\n\nIntegral:     −16/3 + 7/3 = −3\nFläche:        16/3 + 7/3 = 23/3 ≈ 7,67"
+        },
+        {
+          "typ": "hinweis",
+          "text": "Prüfe vor jeder Flächenberechnung, ob im Intervall Nullstellen liegen. Eine Skizze hilft."
+        }
+      ]
+    },
+    {
+      "id": "zwischen-graphen",
+      "titel": "Flächen zwischen zwei Graphen",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Die Fläche zwischen den Graphen von f und g berechnest du mit der Differenz f(x) − g(x)."
+        },
+        {
+          "typ": "liste",
+          "punkte": [
+            "Bestimme die Schnittstellen. Sie sind die Grenzen.",
+            "Bilde die Differenz „obere Funktion minus untere Funktion“.",
+            "Integriere die Differenz."
+          ]
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Beispiel: f(x) = x + 2 und g(x) = x²"
+        },
+        {
+          "typ": "code",
+          "text": "Schnittstellen:  x² = x + 2, also x = −1 und x = 2\nDifferenz:       d(x) = x + 2 − x²\nStammfunktion:   D(x) = 1/2 · x² + 2x − 1/3 · x³\nFläche:          D(2) − D(−1) = 10/3 + 7/6 = 4,5"
+        },
+        {
+          "typ": "hinweis",
+          "text": "Haben die Graphen mehr als zwei Schnittstellen, berechne jede Teilfläche einzeln."
+        }
+      ]
+    }
+  ]
+}

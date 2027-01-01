@@ -1,0 +1,179 @@
+{
+  "id": "integralrechnung-uebung",
+  "titel": "Übung: Integralrechnung",
+  "kurs": "integralrechnung",
+  "aufgaben": [
+    {
+      "id": "a1",
+      "niveau": 1,
+      "typ": "einfach",
+      "frage": "Welche Funktion ist eine Stammfunktion von f(x) = 4x³?",
+      "antworten": [
+        "F(x) = x⁴",
+        "F(x) = 12x²",
+        "F(x) = 4x⁴",
+        "F(x) = x³"
+      ],
+      "richtig": [
+        0
+      ],
+      "tipp": "Leite die Vorschläge ab. Wo kommt 4x³ heraus?",
+      "loesungsweg": [
+        "Die Ableitung von x⁴ ist 4x³."
+      ]
+    },
+    {
+      "id": "a2",
+      "niveau": 1,
+      "typ": "term",
+      "frage": "Bestimme die Stammfunktion F von f(x) = 3x² + 2x mit F(0) = 0.",
+      "loesungen": [
+        "x³ + x²"
+      ],
+      "tipp": "Erhöhe jeden Exponenten um 1 und teile durch den neuen Exponenten.",
+      "loesungsweg": [
+        "Zu 3x² gehört x³, zu 2x gehört x².",
+        "F(x) = x³ + x²"
+      ]
+    },
+    {
+      "id": "a3",
+      "niveau": 1,
+      "typ": "zahl",
+      "frage": "Berechne das Integral von f(x) = 2x in den Grenzen von 0 bis 3.",
+      "loesung": 9,
+      "tipp": "Eine Stammfunktion ist F(x) = x².",
+      "loesungsweg": [
+        "F(3) − F(0) = 9 − 0 = 9"
+      ]
+    },
+    {
+      "id": "a4",
+      "niveau": 1,
+      "typ": "zahl",
+      "frage": "Berechne das Integral von f(x) = 3x² in den Grenzen von 1 bis 2.",
+      "loesung": 7,
+      "tipp": "Bilde eine Stammfunktion und rechne F(2) − F(1).",
+      "loesungsweg": [
+        "F(x) = x³",
+        "F(2) − F(1) = 8 − 1 = 7"
+      ]
+    },
+    {
+      "id": "a5",
+      "niveau": 1,
+      "typ": "zahl",
+      "frage": "Berechne das Integral von f(x) = x + 1 in den Grenzen von 0 bis 4.",
+      "loesung": 12,
+      "tipp": "Zu x gehört 1/2 · x².",
+      "loesungsweg": [
+        "F(x) = 1/2 · x² + x",
+        "F(4) − F(0) = 8 + 4 = 12"
+      ]
+    },
+    {
+      "id": "a6",
+      "niveau": 2,
+      "typ": "zahl",
+      "frage": "Berechne das Integral von f(x) = x² − 1 in den Grenzen von −1 bis 2.",
+      "loesung": 0,
+      "tipp": "Achte auf die Vorzeichen, wenn du −1 einsetzt.",
+      "loesungsweg": [
+        "F(x) = 1/3 · x³ − x",
+        "F(2) = 8/3 − 2 = 2/3",
+        "F(−1) = −1/3 + 1 = 2/3",
+        "2/3 − 2/3 = 0: Die Flächen ober- und unterhalb der x-Achse gleichen sich aus."
+      ]
+    },
+    {
+      "id": "a7",
+      "niveau": 2,
+      "typ": "zahl",
+      "frage": "Bestimme den Flächeninhalt, den der Graph von f(x) = x² − 1 mit der x-Achse einschließt. Gib das Ergebnis als Bruch oder auf zwei Nachkommastellen gerundet an.",
+      "loesung": 1.3333333333,
+      "toleranz": 0.005,
+      "loesungstext": "4/3 ≈ 1,33",
+      "tipp": "Die Nullstellen sind −1 und 1. Die Fläche liegt unterhalb der x-Achse.",
+      "loesungsweg": [
+        "F(x) = 1/3 · x³ − x",
+        "F(1) − F(−1) = −2/3 − 2/3 = −4/3",
+        "Der Flächeninhalt ist der Betrag: 4/3 ≈ 1,33"
+      ]
+    },
+    {
+      "id": "a8",
+      "niveau": 2,
+      "typ": "mehrfach",
+      "frage": "Welche Aussagen sind richtig?",
+      "antworten": [
+        "Ein Integral kann negativ sein.",
+        "Stimmen beide Grenzen überein, ist das Integral 0.",
+        "Das Integral ist immer gleich dem Flächeninhalt.",
+        "Jede Funktion hat höchstens eine Stammfunktion."
+      ],
+      "richtig": [
+        0,
+        1
+      ],
+      "tipp": "Was passiert mit Flächen unterhalb der x-Achse? Und mit Konstanten beim Ableiten?",
+      "loesungsweg": [
+        "Flächen unterhalb der x-Achse zählen negativ.",
+        "F(a) − F(a) = 0",
+        "Mit F ist auch F + C eine Stammfunktion."
+      ]
+    },
+    {
+      "id": "a9",
+      "niveau": 2,
+      "typ": "zahl",
+      "frage": "Bestimme den Inhalt der Fläche, die die Graphen von f(x) = x² und g(x) = 4 einschließen. Gib das Ergebnis als Bruch oder auf zwei Nachkommastellen gerundet an.",
+      "loesung": 10.6666666667,
+      "toleranz": 0.005,
+      "loesungstext": "32/3 ≈ 10,67",
+      "tipp": "Bestimme die Schnittstellen und integriere 4 − x².",
+      "loesungsweg": [
+        "x² = 4, also x = −2 und x = 2",
+        "D(x) = 4x − 1/3 · x³",
+        "D(2) − D(−2) = 16/3 + 16/3 = 32/3 ≈ 10,67"
+      ]
+    },
+    {
+      "id": "a10",
+      "niveau": 2,
+      "typ": "zahl",
+      "frage": "In ein leeres Becken fließt Wasser mit der Rate z(t) = 12 − 2t (in Litern pro Minute, t in Minuten). Wie viel Wasser ist nach 6 Minuten im Becken?",
+      "loesung": 36,
+      "einheit": "Liter",
+      "tipp": "Die Gesamtmenge ist das Integral der Zuflussrate von 0 bis 6.",
+      "loesungsweg": [
+        "Z(t) = 12t − t²",
+        "Z(6) − Z(0) = 72 − 36 = 36"
+      ]
+    },
+    {
+      "id": "a11",
+      "niveau": 3,
+      "typ": "zahl",
+      "frage": "Für welches k > 0 hat das Integral von f(x) = 3x² in den Grenzen von 0 bis k den Wert 64?",
+      "loesung": 4,
+      "tipp": "Berechne das Integral mit k als oberer Grenze.",
+      "loesungsweg": [
+        "F(x) = x³, also ist das Integral k³.",
+        "k³ = 64, also k = 4"
+      ]
+    },
+    {
+      "id": "a12",
+      "niveau": 3,
+      "typ": "zahl",
+      "frage": "F ist eine Stammfunktion von f(x) = 2x − 3 und es gilt F(1) = 5. Berechne F(3).",
+      "loesung": 7,
+      "tipp": "Schreibe F mit einer Konstanten C und bestimme C mit F(1) = 5.",
+      "loesungsweg": [
+        "F(x) = x² − 3x + C",
+        "F(1) = −2 + C = 5, also C = 7",
+        "F(3) = 9 − 9 + 7 = 7"
+      ]
+    }
+  ]
+}

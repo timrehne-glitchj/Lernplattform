@@ -46,8 +46,10 @@ function pruefeBlock(block, ort) {
 
 function pruefeFrage(frage, ort) {
   pruefe(istText(frage?.frage), ort, "`frage` fehlt");
-  pruefe(istText(frage?.erklaerung), ort, "`erklaerung` fehlt");
-  if (frage?.typ === "text") {
+  if (frage?.typ === "zahl") {
+    pruefe(Number.isFinite(frage.loesung), ort, "`loesung` muss eine Zahl sein (mit Punkt, ohne Anführungszeichen)");
+    pruefe(frage.toleranz === undefined || frage.toleranz >= 0, ort, "`toleranz` ist ungültig");
+  } else if (frage?.typ === "text" || frage?.typ === "term") {
     pruefe(istTextliste(frage.loesungen), ort, "`loesungen` muss eine Liste von Texten sein");
   } else if (frage?.typ === "einfach" || frage?.typ === "mehrfach") {
     if (!pruefe(istTextliste(frage.antworten) && frage.antworten.length > 1, ort, "mindestens zwei `antworten` nötig")) return;
@@ -61,13 +63,26 @@ function pruefeFrage(frage, ort) {
 }
 
 const kurse = liesOrdner("kurse");
+const uebungen = liesOrdner("uebungen");
 const quizze = liesOrdner("quizze");
-const { kurse: verzeichnis } = lies("kurse.json");
+const { gruppen } = lies("gruppen.json");
 
-if (pruefe(Array.isArray(verzeichnis), "kurse.json", "`kurse` muss eine Liste sein")) {
-  pruefe(new Set(verzeichnis).size === verzeichnis.length, "kurse.json", "enthält doppelte IDs");
-  for (const id of verzeichnis) pruefe(kurse.has(id), "kurse.json", `kurse/${id}.json fehlt`);
-  for (const id of kurse.keys()) pruefe(verzeichnis.includes(id), "kurse.json", `Kurs „${id}“ ist nicht eingetragen`);
+if (pruefe(istListe(gruppen), "gruppen.json", "`gruppen` muss eine Liste sein")) {
+  const ids = gruppen.map((gruppe) => gruppe?.id);
+  pruefe(new Set(ids).size === ids.length, "gruppen.json", "enthält doppelte IDs");
+  for (const gruppe of gruppen) {
+    const ort = `gruppen.json, „${gruppe?.id}“`;
+    pruefe(ID.test(gruppe?.id ?? ""), ort, "`id` ist ungültig");
+    pruefe(istText(gruppe?.titel), ort, "`titel` fehlt");
+    pruefe(istText(gruppe?.beschreibung), ort, "`beschreibung` fehlt");
+    if (!pruefe(Array.isArray(gruppe?.kurse), ort, "`kurse` muss eine Liste sein")) continue;
+    for (const id of gruppe.kurse) pruefe(kurse.has(id), ort, `kurse/${id}.json fehlt`);
+  }
+  for (const id of kurse.keys()) {
+    if (!gruppen.some((gruppe) => gruppe?.kurse?.includes?.(id))) {
+      console.log(`Hinweis: Kurs „${id}“ gehört zu keiner Lerngruppe und ist nur über seinen Link erreichbar.`);
+    }
+  }
 }
 
 for (const [id, kurs] of kurse) {
@@ -77,6 +92,9 @@ for (const [id, kurs] of kurse) {
   pruefe(kurs.dauerMinuten > 0, ort, "`dauerMinuten` muss größer als 0 sein");
   if (kurs.bild !== undefined) {
     pruefe(/^[a-z0-9-]+\.(svg|webp|jpg|png)$/.test(kurs.bild) && existsSync(new URL(`../bilder/${kurs.bild}`, DATEN)), ort, `Bild „${kurs.bild}“ fehlt in /bilder oder hat einen ungültigen Namen`);
+  }
+  if (kurs.uebung !== undefined) {
+    pruefe(uebungen.get(kurs.uebung)?.kurs === id, ort, `Übung „${kurs.uebung}“ fehlt oder gehört zu einem anderen Kurs`);
   }
   if (kurs.quiz !== undefined) {
     pruefe(quizze.get(kurs.quiz)?.kurs === id, ort, `Quiz „${kurs.quiz}“ fehlt oder gehört zu einem anderen Kurs`);
@@ -94,13 +112,35 @@ for (const [id, kurs] of kurse) {
   });
 }
 
+for (const [id, uebung] of uebungen) {
+  const ort = `uebungen/${id}.json`;
+  pruefe(istText(uebung.titel), ort, "`titel` fehlt");
+  pruefe(kurse.get(uebung.kurs)?.uebung === id, ort, `Kurs „${uebung.kurs}“ verweist nicht auf diese Übung`);
+  if (!pruefe(istListe(uebung.aufgaben), ort, "`aufgaben` fehlt")) continue;
+  const ids = uebung.aufgaben.map((aufgabe) => aufgabe?.id);
+  pruefe(new Set(ids).size === ids.length, ort, "Aufgaben-IDs sind nicht eindeutig");
+  uebung.aufgaben.forEach((aufgabe, i) => {
+    const stelle = `${ort}, Aufgabe ${i + 1}`;
+    pruefe(ID.test(aufgabe?.id ?? ""), stelle, "`id` ist ungültig");
+    pruefe([1, 2, 3].includes(aufgabe?.niveau), stelle, "`niveau` muss 1, 2 oder 3 sein");
+    pruefe(i === 0 || aufgabe?.niveau >= uebung.aufgaben[i - 1]?.niveau, stelle, "Aufgaben müssen nach `niveau` sortiert sein");
+    pruefe(istText(aufgabe?.tipp), stelle, "`tipp` fehlt");
+    pruefe(istTextliste(aufgabe?.loesungsweg), stelle, "`loesungsweg` muss eine Liste von Texten sein");
+    pruefeFrage(aufgabe, stelle);
+  });
+}
+
 for (const [id, quiz] of quizze) {
   const ort = `quizze/${id}.json`;
   pruefe(istText(quiz.titel), ort, "`titel` fehlt");
   pruefe(kurse.get(quiz.kurs)?.quiz === id, ort, `Kurs „${quiz.kurs}“ verweist nicht auf dieses Quiz`);
   pruefe(quiz.bestehensgrenze >= 0 && quiz.bestehensgrenze <= 100, ort, "`bestehensgrenze` muss zwischen 0 und 100 liegen");
   if (pruefe(istListe(quiz.fragen), ort, "`fragen` fehlt")) {
-    quiz.fragen.forEach((frage, i) => pruefeFrage(frage, `${ort}, Frage ${i + 1}`));
+    quiz.fragen.forEach((frage, i) => {
+      const stelle = `${ort}, Frage ${i + 1}`;
+      pruefeFrage(frage, stelle);
+      pruefe(istText(frage?.erklaerung), stelle, "`erklaerung` fehlt");
+    });
   }
 }
 
@@ -108,4 +148,4 @@ if (fehler.length) {
   console.error(`${fehler.length} Fehler in /data:\n${fehler.map((f) => `- ${f}`).join("\n")}`);
   process.exit(1);
 }
-console.log(`/data ist in Ordnung (Kurse: ${kurse.size}, Quizze: ${quizze.size}).`);
+console.log(`/data ist in Ordnung (Kurse: ${kurse.size}, Übungen: ${uebungen.size}, Quizze: ${quizze.size}).`);

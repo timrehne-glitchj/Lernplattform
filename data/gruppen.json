@@ -1,0 +1,28 @@
+{
+  "gruppen": [
+    {
+      "id": "jahrgang-6",
+      "titel": "Jahrgang 6",
+      "beschreibung": "Dezimalzahlen",
+      "kurse": [
+        "dezimalzahlen"
+      ]
+    },
+    {
+      "id": "ef",
+      "titel": "EF",
+      "beschreibung": "Ableitungen",
+      "kurse": [
+        "ableitungen"
+      ]
+    },
+    {
+      "id": "q1",
+      "titel": "Q1",
+      "beschreibung": "Integralrechnung",
+      "kurse": [
+        "integralrechnung"
+      ]
+    }
+  ]
+}

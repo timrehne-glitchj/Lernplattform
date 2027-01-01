@@ -1,6 +1,6 @@
-import { ladeKurs } from "../daten.js";
-import { erledigteLektionen, kursFortschritt, markiereLektion, quizErgebnis } from "../fortschritt.js";
-import { abschnitt, buehne, fortschrittsbalken, h, kursUrl, pfeil, quizUrl, setzeTitel, starte } from "../ui.js";
+import { ladeGruppen, ladeKurs } from "../daten.js";
+import { erledigteLektionen, kursFortschritt, markiereLektion, quizErgebnis, uebungFertig } from "../fortschritt.js";
+import { abschnitt, buehne, fortschrittsbalken, gruppeUrl, h, kursUrl, pfeil, quizUrl, setzeTitel, starte, uebungUrl } from "../ui.js";
 
 const BLOECKE = {
   absatz: ({ text }) => h("p", {}, text),
@@ -23,32 +23,39 @@ function schritt(href, titel, status) {
   );
 }
 
-function uebersicht(kurs) {
+function uebersicht(kurs, gruppe) {
   setzeTitel(kurs.titel);
   const erledigt = erledigteLektionen(kurs.id);
   const naechste = kurs.lektionen.find((lektion) => !erledigt.has(lektion.id));
+  const uebungOffen = kurs.uebung && !uebungFertig(kurs.uebung);
   const ergebnis = kurs.quiz && quizErgebnis(kurs.quiz);
 
   let weiter = null;
   if (naechste) {
-    weiter = { href: kursUrl(kurs.id, naechste.id), text: erledigt.size ? "Weiterlernen" : "Kurs starten" };
+    weiter = { href: kursUrl(kurs.id, naechste.id), text: erledigt.size ? "Weiterlernen" : "Thema starten" };
+  } else if (uebungOffen) {
+    weiter = { href: uebungUrl(kurs.uebung), text: "Zur Übung" };
   } else if (kurs.quiz && !ergebnis?.bestanden) {
     weiter = { href: quizUrl(kurs.quiz), text: "Zum Quiz" };
   }
 
   return [
-    buehne({ bild: kurs.bild, zurueck: { href: "index.html", text: "Alle Kurse" } },
+    buehne({ bild: kurs.bild, zurueck: gruppe ? { href: gruppeUrl(gruppe.id), text: gruppe.titel } : { href: "index.html", text: "Übersicht" } },
       h("h1", { class: "text-4xl leading-tight font-light lg:text-5xl" }, kurs.titel),
       h("p", { class: "mt-5 mb-8 max-w-prose leading-relaxed" }, kurs.beschreibung),
       weiter
-        ? h("a", { href: weiter.href, class: "knopf-hell" }, weiter.text, pfeil())
-        : h("p", { class: "font-bold" }, "✓ Kurs abgeschlossen. Gut gemacht!")),
+        ? h("div", { class: "flex flex-wrap items-center gap-x-8 gap-y-5" },
+            h("a", { href: weiter.href, class: "knopf-hell" }, weiter.text, pfeil()),
+            naechste && uebungOffen &&
+              h("a", { href: uebungUrl(kurs.uebung), class: "font-bold underline-offset-8 hover:underline" }, "Direkt zur Übung"))
+        : h("p", { class: "font-bold" }, "✓ Thema abgeschlossen. Gut gemacht!")),
     abschnitt({ marke: "Inhalt" },
       fortschrittsbalken(kursFortschritt(kurs)),
       h("ol", { class: "mt-8 divide-y divide-linie border-y border-linie" },
         kurs.lektionen.map((lektion) =>
           schritt(kursUrl(kurs.id, lektion.id), lektion.titel, erledigt.has(lektion.id) ? "✓ Erledigt" : "Offen")),
-        kurs.quiz &&
+        kurs.uebung && schritt(uebungUrl(kurs.uebung), "Übung", uebungOffen ? "Offen" : "✓ Erledigt"),
+      kurs.quiz &&
           schritt(quizUrl(kurs.quiz), "Abschlussquiz",
             ergebnis ? `${ergebnis.bestanden ? "✓ Bestanden" : "Nicht bestanden"}, ${ergebnis.bestesErgebnis} %` : "Offen"))),
   ];
@@ -64,10 +71,13 @@ function lektionsansicht(kurs, lektionId) {
   setzeTitel(lektion.titel);
 
   let ziel = kursUrl(kurs.id);
-  let text = "Kurs abschließen";
+  let text = "Thema abschließen";
   if (naechste) {
     ziel = kursUrl(kurs.id, naechste.id);
     text = "Erledigt, weiter";
+  } else if (kurs.uebung) {
+    ziel = uebungUrl(kurs.uebung);
+    text = "Erledigt, zur Übung";
   } else if (kurs.quiz) {
     ziel = quizUrl(kurs.quiz);
     text = "Erledigt, zum Quiz";
@@ -95,5 +105,7 @@ function lektionsansicht(kurs, lektionId) {
 starte(async (parameter) => {
   const kurs = await ladeKurs(parameter.get("id"));
   const lektionId = parameter.get("lektion");
-  return lektionId ? lektionsansicht(kurs, lektionId) : uebersicht(kurs);
+  if (lektionId) return lektionsansicht(kurs, lektionId);
+  const gruppe = (await ladeGruppen()).find(({ kurse }) => kurse.includes(kurs.id));
+  return uebersicht(kurs, gruppe);
 });

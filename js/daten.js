@@ -15,7 +15,5 @@ function pruefeId(id) {
 export const ladeKurs = async (id) => ladeJson(`data/kurse/${pruefeId(id)}.json`);
 export const ladeQuiz = async (id) => ladeJson(`data/quizze/${pruefeId(id)}.json`);
 
-export async function ladeAlleKurse() {
-  const { kurse } = await ladeJson("data/kurse.json");
-  return Promise.all(kurse.map(ladeKurs));
-}
+export const ladeUebung = async (id) => ladeJson(`data/uebungen/${pruefeId(id)}.json`);
+export const ladeGruppen = async () => (await ladeJson("data/gruppen.json")).gruppen;

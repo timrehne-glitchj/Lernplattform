@@ -1,0 +1,116 @@
+{
+  "id": "ableitungen",
+  "titel": "Ableitungen",
+  "beschreibung": "Von der mittleren Änderungsrate zur Ableitung: Steigungen bestimmen, Ableitungsregeln anwenden und Tangentengleichungen aufstellen.",
+  "bild": "ableitungen.svg",
+  "dauerMinuten": 60,
+  "uebung": "ableitungen-uebung",
+  "lektionen": [
+    {
+      "id": "aenderungsrate",
+      "titel": "Die mittlere Änderungsrate",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Die mittlere Änderungsrate gibt an, wie stark sich eine Funktion f in einem Intervall [a; b] durchschnittlich verändert. Man berechnet sie mit dem Differenzenquotienten."
+        },
+        {
+          "typ": "code",
+          "text": "f(b) − f(a)\n───────────\n   b − a"
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Beispiel: f(x) = x² im Intervall [1; 3]"
+        },
+        {
+          "typ": "code",
+          "text": "(f(3) − f(1)) / (3 − 1) = (9 − 1) / 2 = 4"
+        },
+        {
+          "typ": "absatz",
+          "text": "Anschaulich ist das die Steigung der Sekante, also der Geraden durch die Punkte (1|1) und (3|9)."
+        },
+        {
+          "typ": "hinweis",
+          "text": "In Sachaufgaben hat die Änderungsrate eine Einheit. Bei einem Weg in Metern und einer Zeit in Sekunden ist sie die Durchschnittsgeschwindigkeit in m/s."
+        }
+      ]
+    },
+    {
+      "id": "lokale-rate",
+      "titel": "Von der Sekante zur Tangente",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Wie steil ist der Graph genau an einer Stelle? Dazu macht man das Intervall immer kleiner. Für f(x) = x² an der Stelle 1 ergibt sich:"
+        },
+        {
+          "typ": "code",
+          "text": "[1; 2]       Steigung 3\n[1; 1,1]     Steigung 2,1\n[1; 1,01]    Steigung 2,01\n[1; 1,001]   Steigung 2,001"
+        },
+        {
+          "typ": "absatz",
+          "text": "Die Werte nähern sich der Zahl 2. Dieser Grenzwert heißt Ableitung von f an der Stelle 1: f′(1) = 2."
+        },
+        {
+          "typ": "absatz",
+          "text": "Aus der Sekante wird dabei die Tangente. f′(a) ist also die Steigung der Tangente an den Graphen an der Stelle a. Man nennt sie auch lokale oder momentane Änderungsrate."
+        }
+      ]
+    },
+    {
+      "id": "regeln",
+      "titel": "Ableitungsregeln",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Mit Regeln bestimmst du die Ableitung direkt, ohne Grenzwert."
+        },
+        {
+          "typ": "liste",
+          "punkte": [
+            "Potenzregel: Aus xⁿ wird n · xⁿ⁻¹. Beispiel: Aus x³ wird 3x².",
+            "Faktorregel: Ein konstanter Faktor bleibt stehen. Aus 5x² wird 10x.",
+            "Summenregel: Jeder Summand wird einzeln abgeleitet.",
+            "Konstanten fallen weg: Aus 7 wird 0."
+          ]
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Beispiel"
+        },
+        {
+          "typ": "code",
+          "text": "f(x)  = 2x³ − 5x + 4\nf′(x) = 6x² − 5"
+        },
+        {
+          "typ": "hinweis",
+          "text": "Die Ableitung ist selbst eine Funktion. Erst wenn du eine Stelle einsetzt, erhältst du eine Steigung: f′(1) = 6 · 1² − 5 = 1."
+        }
+      ]
+    },
+    {
+      "id": "tangente",
+      "titel": "Die Tangentengleichung",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Eine Tangente ist eine Gerade, hat also die Form t(x) = m · x + b. Gesucht ist die Tangente an den Graphen von f(x) = x² an der Stelle 3."
+        },
+        {
+          "typ": "liste",
+          "punkte": [
+            "Steigung: f′(x) = 2x, also m = f′(3) = 6.",
+            "Punkt: f(3) = 9, die Tangente verläuft durch (3|9).",
+            "Einsetzen: 9 = 6 · 3 + b, also b = −9.",
+            "Ergebnis: t(x) = 6x − 9."
+          ]
+        },
+        {
+          "typ": "hinweis",
+          "text": "Ist f′(a) = 0, verläuft die Tangente waagerecht. Solche Stellen sind mögliche Extremstellen."
+        }
+      ]
+    }
+  ]
+}

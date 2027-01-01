@@ -1,0 +1,179 @@
+{
+  "id": "ableitungen-uebung",
+  "titel": "Übung: Ableitungen",
+  "kurs": "ableitungen",
+  "aufgaben": [
+    {
+      "id": "a1",
+      "niveau": 1,
+      "typ": "zahl",
+      "frage": "Bestimme die mittlere Änderungsrate von f(x) = x² im Intervall [2; 5].",
+      "loesung": 7,
+      "tipp": "Berechne f(5) − f(2) und teile durch die Länge des Intervalls.",
+      "loesungsweg": [
+        "(f(5) − f(2)) / (5 − 2) = (25 − 4) / 3 = 7"
+      ]
+    },
+    {
+      "id": "a2",
+      "niveau": 1,
+      "typ": "term",
+      "frage": "Bestimme die Ableitung von f(x) = x⁴.",
+      "loesungen": [
+        "4x³"
+      ],
+      "tipp": "Potenzregel: Der Exponent wird zum Faktor.",
+      "loesungsweg": [
+        "f′(x) = 4 · x⁴⁻¹ = 4x³"
+      ]
+    },
+    {
+      "id": "a3",
+      "niveau": 1,
+      "typ": "term",
+      "frage": "Bestimme die Ableitung von f(x) = 3x² + 5x − 7.",
+      "loesungen": [
+        "6x + 5"
+      ],
+      "tipp": "Leite jeden Summanden einzeln ab. Was passiert mit der Konstanten?",
+      "loesungsweg": [
+        "Aus 3x² wird 6x, aus 5x wird 5, −7 fällt weg.",
+        "f′(x) = 6x + 5"
+      ]
+    },
+    {
+      "id": "a4",
+      "niveau": 1,
+      "typ": "zahl",
+      "frage": "Gegeben ist f(x) = x³. Berechne f′(2).",
+      "loesung": 12,
+      "tipp": "Erst ableiten, dann einsetzen.",
+      "loesungsweg": [
+        "f′(x) = 3x²",
+        "f′(2) = 3 · 4 = 12"
+      ]
+    },
+    {
+      "id": "a5",
+      "niveau": 1,
+      "typ": "einfach",
+      "frage": "Was gibt f′(a) an?",
+      "antworten": [
+        "Die Steigung der Tangente an den Graphen von f an der Stelle a",
+        "Den Funktionswert von f an der Stelle a",
+        "Die Nullstelle von f",
+        "Den y-Achsenabschnitt von f"
+      ],
+      "richtig": [
+        0
+      ],
+      "tipp": "Denk daran, was beim Übergang von der Sekante zur Tangente passiert.",
+      "loesungsweg": [
+        "f′(a) ist die lokale Änderungsrate, also die Steigung der Tangente an der Stelle a."
+      ]
+    },
+    {
+      "id": "a6",
+      "niveau": 2,
+      "typ": "term",
+      "frage": "Bestimme die Ableitung von f(x) = 0,5x⁴ − 2x³ + x.",
+      "loesungen": [
+        "2x³ − 6x² + 1"
+      ],
+      "tipp": "Die Ableitung von x ist 1.",
+      "loesungsweg": [
+        "0,5 · 4x³ = 2x³",
+        "2 · 3x² = 6x²",
+        "f′(x) = 2x³ − 6x² + 1"
+      ]
+    },
+    {
+      "id": "a7",
+      "niveau": 2,
+      "typ": "zahl",
+      "frage": "An welcher Stelle x hat der Graph von f(x) = x² − 6x + 1 eine waagerechte Tangente?",
+      "loesung": 3,
+      "tipp": "Waagerecht heißt: Die Steigung ist 0.",
+      "loesungsweg": [
+        "f′(x) = 2x − 6",
+        "2x − 6 = 0, also x = 3"
+      ]
+    },
+    {
+      "id": "a8",
+      "niveau": 2,
+      "typ": "zahl",
+      "frage": "Bestimme die mittlere Änderungsrate von f(x) = x³ − 3x im Intervall [0; 3].",
+      "loesung": 6,
+      "tipp": "Berechne zuerst f(3) und f(0).",
+      "loesungsweg": [
+        "f(3) = 27 − 9 = 18 und f(0) = 0",
+        "(18 − 0) / (3 − 0) = 6"
+      ]
+    },
+    {
+      "id": "a9",
+      "niveau": 2,
+      "typ": "term",
+      "frage": "Bestimme die Gleichung der Tangente an den Graphen von f(x) = x² + 1 an der Stelle 2. Gib den Term t(x) an.",
+      "loesungen": [
+        "4x − 3"
+      ],
+      "tipp": "Du brauchst die Steigung f′(2) und den Punkt (2|f(2)).",
+      "loesungsweg": [
+        "f′(x) = 2x, also m = f′(2) = 4",
+        "f(2) = 5",
+        "5 = 4 · 2 + b, also b = −3",
+        "t(x) = 4x − 3"
+      ]
+    },
+    {
+      "id": "a10",
+      "niveau": 2,
+      "typ": "mehrfach",
+      "frage": "An welchen Stellen hat der Graph von f(x) = x³ − 12x eine waagerechte Tangente?",
+      "antworten": [
+        "x = −2",
+        "x = 2",
+        "x = 0",
+        "x = 4"
+      ],
+      "richtig": [
+        0,
+        1
+      ],
+      "tipp": "Setze die Ableitung gleich 0. Die Gleichung hat zwei Lösungen.",
+      "loesungsweg": [
+        "f′(x) = 3x² − 12",
+        "3x² − 12 = 0, also x² = 4",
+        "x = −2 oder x = 2"
+      ]
+    },
+    {
+      "id": "a11",
+      "niveau": 3,
+      "typ": "zahl",
+      "frage": "Ein Ball wird senkrecht nach oben geworfen. Seine Höhe in Metern nach t Sekunden beträgt h(t) = 20t − 5t². Wie schnell ist er nach 1 Sekunde?",
+      "loesung": 10,
+      "einheit": "m/s",
+      "tipp": "Geschwindigkeit ist die lokale Änderungsrate der Höhe.",
+      "loesungsweg": [
+        "h′(t) = 20 − 10t",
+        "h′(1) = 20 − 10 = 10"
+      ]
+    },
+    {
+      "id": "a12",
+      "niveau": 3,
+      "typ": "zahl",
+      "frage": "Gegeben ist f(x) = a · x² + 3x. Für welchen Wert von a hat der Graph an der Stelle 2 die Steigung 11?",
+      "loesung": 2,
+      "tipp": "Leite mit a als konstantem Faktor ab und setze x = 2 ein.",
+      "loesungsweg": [
+        "f′(x) = 2ax + 3",
+        "f′(2) = 4a + 3 = 11",
+        "4a = 8, also a = 2"
+      ]
+    }
+  ]
+}

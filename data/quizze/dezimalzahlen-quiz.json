@@ -1,0 +1,78 @@
+{
+  "id": "dezimalzahlen-quiz",
+  "titel": "Quiz: Dezimalzahlen",
+  "kurs": "dezimalzahlen",
+  "bestehensgrenze": 60,
+  "fragen": [
+    {
+      "typ": "einfach",
+      "frage": "Welche Ziffer steht in 5,284 an der Hundertstelstelle?",
+      "antworten": [
+        "5",
+        "2",
+        "8",
+        "4"
+      ],
+      "richtig": [
+        2
+      ],
+      "erklaerung": "Nach dem Komma kommen Zehntel (2), Hundertstel (8) und Tausendstel (4)."
+    },
+    {
+      "typ": "mehrfach",
+      "frage": "Welche Zahlen sind größer als 0,5?",
+      "antworten": [
+        "0,45",
+        "0,6",
+        "0,505",
+        "0,50"
+      ],
+      "richtig": [
+        1,
+        2
+      ],
+      "erklaerung": "0,6 hat mehr Zehntel, und 0,505 hat zusätzlich 5 Tausendstel. 0,50 ist genauso groß wie 0,5, und 0,45 ist kleiner."
+    },
+    {
+      "typ": "zahl",
+      "frage": "Runde 7,384 auf Zehntel.",
+      "loesung": 7.4,
+      "erklaerung": "Rechts neben den Zehnteln steht eine 8, also rundest du auf."
+    },
+    {
+      "typ": "zahl",
+      "frage": "Berechne 6,4 − 2,75.",
+      "loesung": 3.65,
+      "erklaerung": "Hänge zuerst eine Null an: 6,40 − 2,75 = 3,65."
+    },
+    {
+      "typ": "einfach",
+      "frage": "Was ergibt 0,4 · 0,2?",
+      "antworten": [
+        "8",
+        "0,8",
+        "0,08",
+        "0,008"
+      ],
+      "richtig": [
+        2
+      ],
+      "erklaerung": "4 · 2 = 8. Beide Zahlen haben zusammen zwei Nachkommastellen, also 0,08."
+    },
+    {
+      "typ": "mehrfach",
+      "frage": "Welche Dezimalzahlen sind gleich 3/4?",
+      "antworten": [
+        "0,75",
+        "0,750",
+        "0,34",
+        "3,4"
+      ],
+      "richtig": [
+        0,
+        1
+      ],
+      "erklaerung": "3/4 = 75/100 = 0,75. Die Null am Ende von 0,750 ändert den Wert nicht."
+    }
+  ]
+}

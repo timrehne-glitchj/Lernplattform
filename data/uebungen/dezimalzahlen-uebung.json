@@ -1,0 +1,164 @@
+{
+  "id": "dezimalzahlen-uebung",
+  "titel": "Übung: Dezimalzahlen",
+  "kurs": "dezimalzahlen",
+  "aufgaben": [
+    {
+      "id": "a1",
+      "niveau": 1,
+      "typ": "zahl",
+      "frage": "Schreibe als Dezimalzahl: 3 Ganze, 4 Zehntel und 7 Hundertstel.",
+      "loesung": 3.47,
+      "tipp": "Die erste Stelle nach dem Komma steht für die Zehntel.",
+      "loesungsweg": [
+        "3 + 0,4 + 0,07 = 3,47"
+      ]
+    },
+    {
+      "id": "a2",
+      "niveau": 1,
+      "typ": "einfach",
+      "frage": "Welche Zahl ist am größten?",
+      "antworten": [
+        "0,8",
+        "0,75",
+        "0,709",
+        "0,09"
+      ],
+      "richtig": [
+        0
+      ],
+      "tipp": "Vergleiche zuerst die Zehntel.",
+      "loesungsweg": [
+        "0,8 hat 8 Zehntel. 0,75 und 0,709 haben 7 Zehntel, 0,09 hat keine."
+      ]
+    },
+    {
+      "id": "a3",
+      "niveau": 1,
+      "typ": "zahl",
+      "frage": "Runde 5,267 auf Hundertstel.",
+      "loesung": 5.27,
+      "tipp": "Schau auf die Ziffer rechts neben den Hundertsteln.",
+      "loesungsweg": [
+        "Rechts neben der 6 steht eine 7, also wird aufgerundet.",
+        "5,267 ≈ 5,27"
+      ]
+    },
+    {
+      "id": "a4",
+      "niveau": 1,
+      "typ": "zahl",
+      "frage": "Berechne 3,8 + 2,45.",
+      "loesung": 6.25,
+      "tipp": "Hänge an 3,8 eine Null an und schreibe Komma unter Komma.",
+      "loesungsweg": [
+        "3,80 + 2,45 = 6,25"
+      ]
+    },
+    {
+      "id": "a5",
+      "niveau": 1,
+      "typ": "zahl",
+      "frage": "Berechne 0,56 · 100.",
+      "loesung": 56,
+      "tipp": "Bei 100 rückt das Komma um zwei Stellen.",
+      "loesungsweg": [
+        "Das Komma rückt zwei Stellen nach rechts: 0,56 · 100 = 56"
+      ]
+    },
+    {
+      "id": "a6",
+      "niveau": 2,
+      "typ": "zahl",
+      "frage": "Berechne 10 − 3,72.",
+      "loesung": 6.28,
+      "tipp": "Schreibe 10 als 10,00.",
+      "loesungsweg": [
+        "10,00 − 3,72 = 6,28",
+        "Probe: 6,28 + 3,72 = 10"
+      ]
+    },
+    {
+      "id": "a7",
+      "niveau": 2,
+      "typ": "zahl",
+      "frage": "Berechne 1,5 · 2,4.",
+      "loesung": 3.6,
+      "tipp": "Rechne zuerst 15 · 24 und zähle dann die Nachkommastellen.",
+      "loesungsweg": [
+        "15 · 24 = 360",
+        "Zusammen zwei Nachkommastellen: 3,60 = 3,6"
+      ]
+    },
+    {
+      "id": "a8",
+      "niveau": 2,
+      "typ": "zahl",
+      "frage": "Berechne 4,8 : 0,6.",
+      "loesung": 8,
+      "tipp": "Verschiebe das Komma bei beiden Zahlen um eine Stelle nach rechts.",
+      "loesungsweg": [
+        "4,8 : 0,6 = 48 : 6 = 8"
+      ]
+    },
+    {
+      "id": "a9",
+      "niveau": 2,
+      "typ": "mehrfach",
+      "frage": "Welche Dezimalzahlen sind gleich 2/5?",
+      "antworten": [
+        "0,4",
+        "0,40",
+        "2,5",
+        "0,25"
+      ],
+      "richtig": [
+        0,
+        1
+      ],
+      "tipp": "Erweitere den Bruch auf Zehntel.",
+      "loesungsweg": [
+        "2/5 = 4/10 = 0,4",
+        "Die Null am Ende von 0,40 ändert den Wert nicht."
+      ]
+    },
+    {
+      "id": "a10",
+      "niveau": 2,
+      "typ": "zahl",
+      "frage": "Lina kauft drei Hefte zu je 1,35 € und einen Stift für 2,80 €. Wie viel bezahlt sie?",
+      "loesung": 6.85,
+      "einheit": "€",
+      "tipp": "Berechne zuerst den Preis für alle drei Hefte.",
+      "loesungsweg": [
+        "Hefte: 3 · 1,35 € = 4,05 €",
+        "Zusammen: 4,05 € + 2,80 € = 6,85 €"
+      ]
+    },
+    {
+      "id": "a11",
+      "niveau": 3,
+      "typ": "zahl",
+      "frage": "Ein 3,15 m langes Brett wird in Stücke von 0,45 m Länge zersägt. Wie viele Stücke entstehen?",
+      "loesung": 7,
+      "tipp": "Wie oft passt 0,45 in 3,15? Verschiebe bei beiden Zahlen das Komma.",
+      "loesungsweg": [
+        "3,15 : 0,45 = 315 : 45 = 7"
+      ]
+    },
+    {
+      "id": "a12",
+      "niveau": 3,
+      "typ": "zahl",
+      "frage": "Ich denke mir eine Zahl, multipliziere sie mit 0,5 und addiere dann 1,2. Ich erhalte 3,7. Wie heißt die Zahl?",
+      "loesung": 5,
+      "tipp": "Rechne rückwärts und beginne mit dem letzten Schritt.",
+      "loesungsweg": [
+        "3,7 − 1,2 = 2,5",
+        "2,5 : 0,5 = 5",
+        "Probe: 5 · 0,5 + 1,2 = 3,7"
+      ]
+    }
+  ]
+}

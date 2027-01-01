@@ -11,6 +11,7 @@ function lies() {
   }
   return {
     kurse: istObjekt(daten?.kurse) ? daten.kurse : {},
+    uebungen: istObjekt(daten?.uebungen) ? daten.uebungen : {},
     quizze: istObjekt(daten?.quizze) ? daten.quizze : {},
   };
 }
@@ -45,6 +46,22 @@ export function markiereLektion(kursId, lektionId) {
   schreibe(daten);
 }
 
+export function geloesteAufgaben(uebungId) {
+  const geloest = lies().uebungen[uebungId]?.geloest;
+  return new Set(Array.isArray(geloest) ? geloest : []);
+}
+
+export function markiereAufgabe(uebungId, aufgabeId, alleGeloest) {
+  const daten = lies();
+  daten.uebungen[uebungId] = {
+    geloest: [...geloesteAufgaben(uebungId).add(aufgabeId)],
+    fertig: alleGeloest || uebungFertig(uebungId),
+  };
+  schreibe(daten);
+}
+
+export const uebungFertig = (uebungId) => Boolean(lies().uebungen[uebungId]?.fertig);
+
 export function quizErgebnis(quizId) {
   return lies().quizze[quizId] ?? null;
 }
@@ -60,17 +77,23 @@ export function speichereQuizErgebnis(quizId, prozent, bestanden) {
   schreibe(daten);
 }
 
-/** Jede Lektion zählt als ein Schritt, ein bestandenes Quiz ebenfalls. */
+/** Jede Lektion ist ein Schritt, dazu eine vollständig gelöste Übung und ein bestandenes Quiz. */
 export function kursFortschritt(kurs) {
   const erledigt = erledigteLektionen(kurs.id);
   let fertig = kurs.lektionen.filter((lektion) => erledigt.has(lektion.id)).length;
   let gesamt = kurs.lektionen.length;
+  if (kurs.uebung) {
+    gesamt += 1;
+    if (uebungFertig(kurs.uebung)) fertig += 1;
+  }
   if (kurs.quiz) {
     gesamt += 1;
     if (quizErgebnis(kurs.quiz)?.bestanden) fertig += 1;
   }
   return { fertig, gesamt, prozent: Math.round((fertig / gesamt) * 100) };
 }
+
+export const hatFortschritt = () => Object.values(lies()).some((bereich) => Object.keys(bereich).length > 0);
 
 export function loescheFortschritt() {
   try {

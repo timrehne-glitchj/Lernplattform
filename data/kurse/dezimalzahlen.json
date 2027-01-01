@@ -1,0 +1,231 @@
+{
+  "id": "dezimalzahlen",
+  "titel": "Dezimalzahlen",
+  "beschreibung": "Dezimalzahlen verstehen und sicher damit rechnen: vom Stellenwert über das Runden bis zur Umwandlung von Brüchen.",
+  "bild": "dezimalzahlen.svg",
+  "dauerMinuten": 60,
+  "uebung": "dezimalzahlen-uebung",
+  "quiz": "dezimalzahlen-quiz",
+  "lektionen": [
+    {
+      "id": "stellenwerte",
+      "titel": "Was hinter dem Komma steht",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Dezimalzahlen kennst du aus dem Alltag: 2,49 € für ein Eis, 1,52 m Körpergröße. Links vom Komma stehen die Ganzen, rechts davon die Teile eines Ganzen."
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Jede Stelle hat einen Wert"
+        },
+        {
+          "typ": "absatz",
+          "text": "Mit jeder Stelle nach rechts wird der Wert zehnmal kleiner. So ist die Zahl 12,375 aufgebaut:"
+        },
+        {
+          "typ": "code",
+          "text": "1  Zehner        10\n2  Einer          2\n,\n3  Zehntel        0,3\n7  Hundertstel    0,07\n5  Tausendstel    0,005"
+        },
+        {
+          "typ": "absatz",
+          "text": "Nach dem Komma liest du die Ziffern einzeln: „zwölf Komma drei sieben fünf“, nicht „zwölf Komma dreihundertfünfundsiebzig“."
+        },
+        {
+          "typ": "hinweis",
+          "text": "Nullen ganz am Ende hinter dem Komma ändern den Wert nicht: 0,5 = 0,50 = 0,500. Nullen dazwischen schon: 0,5 ist zehnmal so groß wie 0,05."
+        }
+      ]
+    },
+    {
+      "id": "vergleichen",
+      "titel": "Dezimalzahlen vergleichen",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Welche Zahl ist größer: 0,45 oder 0,6? Viele tippen auf 0,45, weil 45 größer ist als 6. Das ist aber falsch."
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Stelle für Stelle von links"
+        },
+        {
+          "typ": "liste",
+          "punkte": [
+            "Vergleiche zuerst die Ganzen vor dem Komma.",
+            "Sind sie gleich, vergleiche die Zehntel, dann die Hundertstel und so weiter.",
+            "Die erste Stelle, an der sich die Zahlen unterscheiden, entscheidet."
+          ]
+        },
+        {
+          "typ": "absatz",
+          "text": "Bei 0,45 und 0,6 entscheiden schon die Zehntel: 4 ist kleiner als 6, also gilt 0,45 < 0,6."
+        },
+        {
+          "typ": "hinweis",
+          "text": "Hänge Nullen an, bis beide Zahlen gleich viele Stellen haben. Bei 0,45 und 0,60 siehst du sofort, welche größer ist."
+        },
+        {
+          "typ": "absatz",
+          "text": "Auf dem Zahlenstrahl liegt die größere Zahl immer weiter rechts. Zwischen zwei Dezimalzahlen findest du immer noch eine weitere: Zwischen 0,6 und 0,7 liegt zum Beispiel 0,66."
+        }
+      ]
+    },
+    {
+      "id": "runden",
+      "titel": "Dezimalzahlen runden",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Oft reicht ein ungefährer Wert. Beim Runden entscheidet nur die Ziffer direkt rechts neben der Stelle, auf die du rundest."
+        },
+        {
+          "typ": "liste",
+          "punkte": [
+            "Bei 0, 1, 2, 3 oder 4 rundest du ab: Die Stelle bleibt, wie sie ist.",
+            "Bei 5, 6, 7, 8 oder 9 rundest du auf: Die Stelle wird um 1 größer.",
+            "Alle Nachkommastellen rechts davon fallen weg."
+          ]
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Beispiel: 3,746"
+        },
+        {
+          "typ": "code",
+          "text": "auf Hundertstel:  3,746 ≈ 3,75   (die 6 rundet auf)\nauf Zehntel:      3,746 ≈ 3,7    (die 4 rundet ab)\nauf Ganze:        3,746 ≈ 4      (die 7 rundet auf)"
+        },
+        {
+          "typ": "hinweis",
+          "text": "Runde immer von der ursprünglichen Zahl aus. Wer 3,746 erst auf 3,75 und dann auf 3,8 rundet, landet beim falschen Zehntel."
+        },
+        {
+          "typ": "absatz",
+          "text": "Wird aus einer 9 eine 10, wandert ein Übertrag nach links: 2,96 auf Zehntel gerundet ergibt 3,0. Die Null zeigt, dass du auf Zehntel gerundet hast."
+        }
+      ]
+    },
+    {
+      "id": "addieren-subtrahieren",
+      "titel": "Addieren und subtrahieren",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Schriftlich rechnest du wie mit ganzen Zahlen. Wichtig ist nur eins: Komma steht unter Komma."
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Addieren: 4,75 + 12,6"
+        },
+        {
+          "typ": "code",
+          "text": "   4,75\n+ 12,60\n-------\n  17,35"
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Subtrahieren: 8,2 − 3,46"
+        },
+        {
+          "typ": "code",
+          "text": "  8,20\n- 3,46\n------\n  4,74"
+        },
+        {
+          "typ": "absatz",
+          "text": "In beiden Aufgaben wurde eine Null angehängt, damit beide Zahlen gleich viele Nachkommastellen haben. Das hilft besonders beim Subtrahieren."
+        },
+        {
+          "typ": "hinweis",
+          "text": "Prüfe mit einem Überschlag: 8,2 − 3,46 ist ungefähr 8 − 3 = 5. Das Ergebnis 4,74 passt dazu."
+        }
+      ]
+    },
+    {
+      "id": "multiplizieren-dividieren",
+      "titel": "Multiplizieren und dividieren",
+      "inhalt": [
+        {
+          "typ": "ueberschrift",
+          "text": "Mit 10, 100 und 1000"
+        },
+        {
+          "typ": "absatz",
+          "text": "Beim Multiplizieren mit 10 rückt das Komma eine Stelle nach rechts, beim Dividieren durch 10 eine Stelle nach links. Bei 100 sind es zwei Stellen, bei 1000 drei."
+        },
+        {
+          "typ": "code",
+          "text": "3,47 · 10  = 34,7\n3,47 · 100 = 347\n3,47 : 10  = 0,347"
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Multiplizieren: 2,45 · 1,6"
+        },
+        {
+          "typ": "liste",
+          "punkte": [
+            "Rechne zuerst ohne Komma: 245 · 16 = 3920.",
+            "Zähle die Nachkommastellen beider Zahlen zusammen: 2 + 1 = 3.",
+            "Setze das Komma so, dass das Ergebnis drei Nachkommastellen hat: 3,920 = 3,92."
+          ]
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Dividieren: 7,5 : 0,3"
+        },
+        {
+          "typ": "absatz",
+          "text": "Verschiebe das Komma bei beiden Zahlen um gleich viele Stellen nach rechts, bis die zweite Zahl ganz ist. Das Ergebnis ändert sich dadurch nicht."
+        },
+        {
+          "typ": "code",
+          "text": "7,5 : 0,3 = 75 : 3 = 25"
+        },
+        {
+          "typ": "hinweis",
+          "text": "Multiplizieren macht nicht immer größer. Ist eine Zahl kleiner als 1, wird das Ergebnis kleiner als die andere Zahl: 1,2 · 0,3 = 0,36."
+        }
+      ]
+    },
+    {
+      "id": "brueche-umwandeln",
+      "titel": "Brüche und Dezimalzahlen",
+      "inhalt": [
+        {
+          "typ": "absatz",
+          "text": "Brüche und Dezimalzahlen sind zwei Schreibweisen für dieselben Zahlen. Du kannst jeden Bruch in eine Dezimalzahl umwandeln."
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Weg 1: Erweitern"
+        },
+        {
+          "typ": "absatz",
+          "text": "Erweitere den Bruch, bis im Nenner 10, 100 oder 1000 steht. Dann kannst du die Dezimalzahl ablesen."
+        },
+        {
+          "typ": "code",
+          "text": "2/5 = 4/10   = 0,4\n3/4 = 75/100 = 0,75"
+        },
+        {
+          "typ": "ueberschrift",
+          "text": "Weg 2: Dividieren"
+        },
+        {
+          "typ": "absatz",
+          "text": "Der Bruchstrich bedeutet „geteilt durch“. Dieser Weg klappt immer, auch wenn sich der Nenner nicht passend erweitern lässt."
+        },
+        {
+          "typ": "code",
+          "text": "3/8 = 3 : 8 = 0,375\n1/3 = 1 : 3 = 0,333…"
+        },
+        {
+          "typ": "absatz",
+          "text": "Bei 1/3 hört die Rechnung nie auf, die 3 wiederholt sich endlos. So eine Zahl heißt periodische Dezimalzahl."
+        },
+        {
+          "typ": "hinweis",
+          "text": "Und 6/6? Das ist 6 : 6 = 1, also ein Ganzes. Schaffst du im Quiz auch 6 von 6?"
+        }
+      ]
+    }
+  ]
+}
